@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 76" width="640" height="76" role="img" aria-label="Setting up your lab... please wait 20 to 30 seconds">
+  <defs>
+    <style>
+      .card { fill: #0f172a; stroke: #025A9C; stroke-width: 1.5; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #f8fafc; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .track { fill: #1e293b; }
+      .bar { fill: #F97316; }
+      @keyframes fillBar {
+        0%   { width: 0px; }
+        90%  { width: 576px; }
+        100% { width: 576px; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.3; }
+      }
+      .progress { animation: fillBar 25s linear infinite; }
+      .dot { animation: pulse 1.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect class="card" x="1" y="1" width="638" height="74" rx="10" />
+  <circle class="dot" cx="32" cy="29" r="6" fill="#F97316" />
+  <text class="title" x="48" y="34">Setting up your lab... wait ~20–30 seconds</text>
+  <text class="sub" x="608" y="34" text-anchor="end">then open Issues</text>
+
+  <rect class="track" x="32" y="48" width="576" height="10" rx="5" />
+  <rect class="bar progress" x="32" y="48" width="0" height="10" rx="5" />
+</svg>

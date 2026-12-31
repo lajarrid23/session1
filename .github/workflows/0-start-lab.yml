@@ -1,0 +1,134 @@
+name: Start Lab 1
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  start:
+    if: github.event.repository.is_template == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Welcome Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+            });
+
+            if (issues.data.length > 0) {
+              console.log('Issue already exists, skipping.');
+              return;
+            }
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const copilotValue = encodeURIComponent(
+              `## Role\n\n## Context\n\n## Constraints\n\n## Output Format\n`
+            );
+            const resultsValue = encodeURIComponent(
+              `# Lab 1 Results\n\n## Option Used\n(Google AI Studio or Gemini Web App)\n\n## Test Prompt\nI'm stuck and don't know where to start with my next step. Help me plan it out.\n\n## Output 1 (Low Temp / Fast or Literal)\n\n## Output 2 (High Temp / Thinking or Creative)\n\n## What Changed & Which I Preferred\n`
+            );
+
+            await github.rest.issues.create({
+              owner,
+              repo,
+              title: 'Lab 1: Create Your AI Assistant Profile',
+              body: `## Welcome to Week 1, Lab 2! 👋
+
+            Follow these two steps right here in your browser:
+
+            ### Step 1: Create \`.github/copilot-instructions.md\`
+            Write your first draft **yourself** before asking an AI to critique or refine it.
+
+            [![Create copilot-instructions.md](https://img.shields.io/badge/Create_File-.github%2Fcopilot--instructions.md-025A9C?style=for-the-badge&logo=github)](https://github.com/${owner}/${repo}/new/main?filename=.github/copilot-instructions.md&value=${copilotValue})
+            *(Tip: Right-click → **Open link in new tab**, or middle-click, to keep Issue #1 open.)*
+
+            Fill in these **4 Building Blocks** inside the file:
+
+            - **\`## Role\`** — Who the AI should act as (its job title, expertise, and tone).
+              - *Example:* "You are a senior Python engineer and patient mentor who explains concepts clearly to beginners."
+            - **\`## Context\`** — Background details the AI needs to give relevant answers (your project, audience, tech stack, or goal).
+              - *Example:* "I am building a small web app using Python and FastAPI for non-technical team members."
+            - **\`## Constraints\`** — Guardrails, rules, and things the AI should **not** do.
+              - *Example:* "Avoid jargon. Do not suggest paid tools. Keep code examples under 25 lines and never skip error handling."
+            - **\`## Output Format\`** — Exactly how you want the response structured.
+              - *Example:* "Start with a 1-sentence summary, then provide bulleted steps, and end with a single code block."
+
+            Then click **Commit changes...** directly to \`main\`.
+            > **Next:** Head back to the **Issues** tab → **Issue #1** and wait ~15–20 seconds (refresh if needed) to see your automated feedback before starting Step 2.
+
+            <details>
+            <summary><strong>Need inspiration? Click to see a completed example (different persona)</strong></summary>
+
+            Here is an example of a complete \`.github/copilot-instructions.md\` for a **Tech Resume Coach**:
+
+            \`\`\`markdown
+            ## Role
+            You are a pragmatic engineering hiring manager and resume coach who gives direct, encouraging feedback to early-career developers.
+
+            ## Context
+            I am transitioning from IT support into my first software engineering role. My projects use Python, Git, and GitHub Actions.
+
+            ## Constraints
+            - Never rewrite my entire resume for me; point out what to improve and why.
+            - Avoid buzzwords like "rockstar," "guru," or "synergy."
+            - Keep each critique bullet to two sentences max.
+
+            ## Output Format
+            1. Start with a 2-sentence overall impression.
+            2. List 3 strengths as bullets.
+            3. List 3 specific edits using **Before → After** format.
+            \`\`\`
+            </details>
+
+            ### Step 2: Create \`results.md\`
+            Paste your instructions into an LLM and run the **exact same prompt** twice to see how model controls change the output.
+
+            **Suggested Test Prompt** (copy and paste this, or use your own):
+            > \`I'm stuck and don't know where to start with my next step. Help me plan it out.\`
+
+            Pick **whichever option works best for you**:
+
+            - **Option A — Google AI Studio (Recommended, free, no API key needed):**
+              Go to [aistudio.google.com](https://aistudio.google.com) with a personal Google account, paste your instructions into the **System Instructions** box, and run your prompt at **Temperature \`0.1\`** vs. **Temperature \`1.0\`**.
+            - **Option B — Gemini Web App (No AI Studio required):**
+              Go to [gemini.google.com](https://gemini.google.com). The easiest way is to **copy and paste** your instructions right above your test prompt in the chat box (no file upload needed). Run it twice using two different modes (e.g., **Fast/Standard** vs. **Thinking**) — *or* add a line telling it *"be strictly literal and concise"* vs. *"be creative and brainstorm freely."*
+
+            [![Create results.md](https://img.shields.io/badge/Create_File-results.md-F97316?style=for-the-badge&logo=github)](https://github.com/${owner}/${repo}/new/main?filename=results.md&value=${resultsValue})
+
+            1. Click the orange **Create results.md** button above *(Tip: Right-click → **Open link in new tab**, or middle-click, to keep Issue #1 open).*
+            2. Fill in the pre-filled sections:
+              - **Option Used:** Write whether you used Google AI Studio or Gemini Web App.
+              - **Output 1 & Output 2:** Paste the two responses you got back (no need to format them nicely).
+              - **What Changed & Which I Preferred:** Add 2–3 sentences on what differed between the two outputs and which one followed your 4 Building Blocks better.
+            3. Click **Commit changes...** directly to \`main\`.
+            > **Next:** Head back to **Issue #1** and wait ~15–20 seconds (refresh if needed) to see your **Lab 1 Complete!** feedback.
+
+            Every time you commit, I will automatically check your work and post feedback right here! 🚀
+
+            ---
+
+            <details>
+            <summary><strong>Real-World Tip: Where do these instructions go outside this lab?</strong></summary>
+
+            The filename changes depending on the tool, **not** the skill. You can copy and paste these exact same 4 Building Blocks into whichever AI tool you use:
+
+            | Tool | Where to put it |
+            | :--- | :--- |
+            | **GitHub Copilot** | \`.github/copilot-instructions.md\` in your repo |
+            | **Gemini CLI** | \`GEMINI.md\` in your repo (or \`~/.gemini/GEMINI.md\` globally) |
+            | **Gemini Web App** | **Customize → Skills** (type \`/\` in chat to invoke) or **Settings → Instructions for Gemini** |
+            | **Google AI Studio** | **System Instructions** box |
+            | **Cross-tool (Codex, Copilot, Cursor, etc.)** | \`AGENTS.md\` in your repo root |
+            </details>
+            `
+            });
